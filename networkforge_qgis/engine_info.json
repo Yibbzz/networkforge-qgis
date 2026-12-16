@@ -1,6 +1,6 @@
 {
  "event": "info",
- "version": "1.4.2",
+ "version": "1.4.3",
  "presets": {
   "motorway": {
    "tags": {

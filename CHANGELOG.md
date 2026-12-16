@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Uses engine v1.4.3 (OSMnx 2.2 and newer geopandas, shapely, pandas,
+  numpy, networkx, scikit-learn and osmium; no change to the tools).
+
 ## 0.10.0 - 2026-11-19
 
 - **Everything the plugin installs is pinned and checked.** The engine
