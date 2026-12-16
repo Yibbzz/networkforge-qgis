@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.1 - 2026-12-16
 
 - Uses engine v1.4.3 (OSMnx 2.2 and newer geopandas, shapely, pandas,
   numpy, networkx, scikit-learn and osmium; no change to the tools).
