@@ -1,12 +1,12 @@
 # Build a routable network in QGIS: getting to work over a new bridge
 
-This tutorial shows you how to build new and modify existing routable street network in QGIS, for free. It will answer a couple planning questions that will hopefully make it easier to understand how you can use the tools required, and even some simple routing to prove that it all works.
+This tutorial shows you how to build new and modify existing routable street networks in QGIS, for free. It will answer a couple of planning questions that will hopefully make it easier to understand how you can use the tools required, and even some simple routing to prove that it all works.
 
 **Problem 1:** Hanna lives in Caversham Park Village, north of
 the Thames in Reading (A), and works at Thames Valley Park, a business park
 just across the river (B).
 
-The nearest bridge to get across is Sonning Bridge in the east, which is a bit of a detour. For a while locals have been talking about a third bridge east of Reading. Lets quickly see how much of a difference it would make to Hanna's commute.
+The nearest bridge to get across is Sonning Bridge in the east, which is a bit of a detour. For a while locals have been talking about a third bridge east of Reading. Let's quickly see how much of a difference it would make to Hanna's commute.
 
 ![The drive to work today: A to B, round by Sonning Bridge](images/tutorial-bridge-area.webp)
 
@@ -16,7 +16,7 @@ The nearest bridge to get across is Sonning Bridge in the east, which is a bit o
 | **You will find out** | How much shorter the drive, the ride and the walk to work become, and what else has to change for traffic to use the bridge |
 | **You need** | QGIS 3.34 or newer, and an internet connection |
 | **You don't need** | A license, an account, a server, or another program |
-| **Tools** | **The NetworkForge** and **Network Analyst** QGIS plugins. |
+| **Tools** | **NetworkForge** and **Network Analyst** QGIS plugins. |
 
 > The bridge in this tutorial is an invented line, not the official
 > design, and the other changes are made up for the example. The streets
@@ -42,16 +42,8 @@ The nearest bridge to get across is Sonning Bridge in the east, which is a bit o
 
 ### NetworkForge
 
-1.  In QGIS, open **Plugins > Manage and Install Plugins > Settings**.
-2.  Tick **Show also Experimental Plugins**.
-3.  Under **Plugin Repositories** click **Add**, name it `NetworkForge`,
-    paste this URL and click **OK**:
-
-    ```
-    https://github.com/Yibbzz/networkforge-qgis/releases/latest/download/plugins.xml
-    ```
-
-4.  On the **All** tab, search for **NetworkForge** and click
+1.  In QGIS, open **Plugins > Manage and Install Plugins**.
+2.  On the **All** tab, search for **NetworkForge** and click
     **Install Plugin**.
 
 Open **Processing > Toolbox** and type `NetworkForge` in its search box.
@@ -59,8 +51,8 @@ You should see four tools:
 
 ![The NetworkForge tools in the Processing Toolbox](images/tutorial-qgis-01-toolbox.webp)
 
-The first time you run one of them, NetworkForge installs its engine
-into your QGIS profile which takes a couple minutes and only happens on the first run.
+The first time you run one of them, NetworkForge shows you what it needs to
+download (its engine, about 600 MB). Click **Install** and give it a few minutes. This only happens on the first run.
 
 ### The Network Analyst plugin
 
@@ -68,7 +60,7 @@ into your QGIS profile which takes a couple minutes and only happens on the firs
     for **Network Analyst** (by routing.earth) and install it. Its
     routing panel should open on the right.
 2.  It needs `pyvalhalla`, the routing engine that runs on your
-    computer. Open its settings with the the blank button just right of the green start button on the
+    computer. Open its settings with the blank button just right of the green start button on the
     **Local Server** row.
 3.  In the **Dependencies** table, click the install button on the
     `pyvalhalla` and routing earth utilities row. It will install them and show a version number when done. Now you are ready to route with your local data!
@@ -82,11 +74,11 @@ network in step 7.
 
 You can digitise your data on QGIS or import whatever geometry you'd like. However if you want things to connect, like to existing street networks or your own lines then you have to follow some rules:
 
-A custom line joins every street it crosses **at the same level**. It doesn't join when either side is a `motorway` or `motorway_link` a bridge or tunnel or on a different `layer`. A line that **ends** on a motorway, bridge or tunnel still joins it and that's how you add a new slip road.
+A custom line joins every street it crosses **at the same level**. It doesn't join when either side is a `motorway` or `motorway_link`, a bridge or a tunnel, or is on a different `layer`. A line that **ends** on a motorway, bridge or tunnel still joins it and that's how you add a new slip road.
 
 It is really easy to add new roads, cyclepaths, paths etc. But you can get really into detail if you need to. If your custom data does not connect to the existing OpenStreetMap network, the tool will tell you what features are not connecting and do its best to say why. For the full rules please see the NetworkForge engine documentation <https://github.com/Yibbzz/networkforge/blob/main/docs/network-rules.md>
 
-But for this example there is some ready-made data in the tutorial called [reading-bridge.gpkg](tutorial-data/reading-bridge.gpkg) you can use to follow along.
+But for this example there is some ready-made data in the tutorial called [reading-bridge.gpkg](https://github.com/Yibbzz/networkforge-qgis/raw/main/docs/tutorial-data/reading-bridge.gpkg) you can use to follow along.
 
 The contents within are:
 
@@ -99,7 +91,7 @@ The contents within are:
 | `2_barriers_removed` | Two points that take out the park's security barriers (step 8) |
 | `3_barriers_removed_and_bollard` | The same two points, plus a bollard on Sonning Bridge (step 9) |
 
-Because the study area we're looking at is only 40 km2 the NetworkForge plugin fetches the OpenStreetMap data automatically based off the study_area polygon.
+Because the study area we're looking at is only 40 km2 the NetworkForge plugin fetches the OpenStreetMap data automatically based on the `study_area` polygon.
 
 Anything that is over 1,000 km2 you'll have to download an OpenStreetMap file yourself. On how to do that look at the end of [step 4](#larger-areas-a-downloaded-openstreetmap-file).
 
@@ -135,7 +127,7 @@ You can see each field is a standard OpenStreetMap tag:
 | `name` | Thames bridge (proposed) | Used in turn-by-turn directions |
 | `highway` | `primary` | The kind of road: sets who may use it, its default speed and its place in the road hierarchy |
 | `maxspeed` | `40 mph` | The speed limit, which sets the driving time |
-| `bridge` | `yes` | It is a bridge............. |
+| `bridge` | `yes` | It is a bridge... |
 | `layer` | `1` | ...above the ground, so it doesn't join the paths and streets it passes over |
 | `cycleway` | `track` | A cycle track beside the road, apart from the traffic |
 | `osmid` | empty | Only used when changing an existing street (step 8) |
@@ -146,7 +138,7 @@ else:
 - **Its ends sit on the two roundabouts.** A line joins the street it
     ends on, and any street it crosses on the same level.
 - **`bridge` = `yes` and `layer` = `1`.** The bridge crosses the Thames
-    Path and other paths on the way, and those crossings must not become attached to the bridge for obvious reasons
+    Path and other paths on the way, and those crossings must not become attached to the bridge for obvious reasons.
 
 To draw your own line, make a line layer in QGIS (**Layer > Create
 Layer > New GeoPackage Layer**), add text fields with these names, and
@@ -205,11 +197,11 @@ repeat builds a lot faster and keeps every build on exactly the same data. So I 
     later. Use it when your area crosses the edge of the regions Geofabrik
     offers (important to check!)
 
-**2.** Now Give it to the tool. In **Build scenario network**, pick the file
+**2.** Now give it to the tool. In **Build scenario network**, pick the file
 in **Local OSM file (instead of downloading)**. Everything else stays
 the same.
 
-Bare in mind very large areas need a lot of ram (memory): building 600 km2 of Luxembourg
+Bear in mind very large areas need a lot of ram (memory): building 600 km2 of Luxembourg
 takes about 3.5 GB.
 
 ## 5. Look at the result
@@ -222,7 +214,7 @@ network:
 
 You can open the after network's attribute table to inspect the streets to verify it worked, the bridge row should have a `custom` = `yes` attribute.
 
-Now bare in mind this data is NOT what the routing engine will use, it is a 'simplified' Geopackage representation of the network you can use to view within QGIS. The PBF file that was saved in the same directory knows a lot more things, like how the bridge has a cycle track, existing barriers, surfaces, vehicle sizes, turn restrictions etc.etc.
+Now bear in mind this data is NOT what the routing engine will use, it is a 'simplified' Geopackage representation of the network you can use to view within QGIS. The PBF file that was saved in the same directory knows a lot more things, like how the bridge has a cycle track, existing barriers, surfaces, vehicle sizes, turn restrictions etc.
 
 ## 6. Costs, restrictions, travel modes
 
@@ -262,7 +254,7 @@ In the Network Analyst panel:
 
 1.  **Provider**: `localhost`.
 2.  **Local Server**: pick `reading-before` and click the start button.
-    It turns into a red stop button while the it runs.
+    It turns into a red stop button while it runs.
 3.  **Profile**: click the car.
 4.  **Waypoints**: either click the green **+**, then click on the map at A and
     at B. Or add from layer - Trips
@@ -299,7 +291,7 @@ It routes across the new bridge, and the new route is much faster!
 
 Now that's great if we only want to get to the business park, but try and route anything beyond it and you'll see the routing engine always prefers Sonning bridge in the east. Why is this? Try waypoints now at home (A) to Earley (C) south of the railway.
 
-The reason is becuase of what's already in OpenStreetMap. The bridge lands on
+The reason is because of what's already in OpenStreetMap. The bridge lands on
 the business park's own road which has:
 
 - a **security barrier** on each carriageway
@@ -308,7 +300,7 @@ the business park's own road which has:
 
 A network is only as good as what the existing streets say, and adding
 a road isn't always enough. An actual scheme would rebuild this road as a
-public one. So lets try and change it!
+public one. So let's try and change it!
 
 ### Changing existing streets and points
 
@@ -340,35 +332,35 @@ The data file already has both ready: `2_bridge_and_park_road` (the bridge and
 Run **Build scenario network** again in the NetworkForge tool with **Custom network layer** =
 `2_bridge_and_park_road`, **Points layer** = `2_barriers_removed`, and a
 new output folder. After processing, the changed streets should be drawn in orange in the After
-network so you can see whats changed:
+network so you can see what's changed:
 
 ![The After network: the bridge in pink, the changed road in orange](images/tutorial-qgis-13-stage2-after-layer.webp)
 
 Now you can build a graph from the new `after.osm.pbf` using the Network Analyst plugin and route from A to C again.
-The new route should come to around **9 min 20 s**, over the new bridge and through the park. Cars can now go though!
+The new route should come to around **9 min 20 s**, over the new bridge and through the park. Cars can now go through!
 
 ## 9. Stage 3: close a street to cars
 
-With a new bridge to take the traffic, the narrow old Sonning bridge may be better off only serving cyclists and walkers. Lets see what that would look like. By adding another bollard! Add a point in the middle of Sonning Bridge with a field `barrier` = `bollard`. A point that isn't on a
+With a new bridge to take the traffic, the narrow old Sonning bridge may be better off only serving cyclists and walkers. Let's see what that would look like by adding a bollard! Add a point in the middle of Sonning Bridge with a field `barrier` = `bollard`. A point that isn't on a
 junction cuts the street there and puts the bollard on it. The layer
 `3_barriers_removed_and_bollard` has it within stage 2's two points:
 
 ![The bollard on Sonning Bridge](images/tutorial-qgis-14-stage3-what-you-give-the-tool.webp)
 
-Build the network again with **Points layer this time being** = `3_barriers_removed_and_bollard`.
+Build the network again with **Points layer** this time being `3_barriers_removed_and_bollard`.
 
-Lets route from Sonning Eye (D) to
-Earley (C) on the stage 2 graph after network.
+Let's route from Sonning Eye (D) to
+Earley (C) on the graph of the stage 2 After network.
 
 ![D to C on the stage 2 network: over Sonning Bridge](images/tutorial-qgis-15-stage3-route-before-the-bollard.webp)
 
-That took 5.5 km **9 min 16 s** over Sonning Bridge. Then the same route on a graph of the
+That took 5.5 km, **9 min 16 s** over Sonning Bridge. Then the same route on a graph of the
 stage 3 network:
 
 ![D to C with the bollard: back to the new bridge](images/tutorial-qgis-16-stage3-route-with-the-bollard.webp)
 
 It has increased to 7.0 km, **10 min 34 s** because the car turns back from the bollard and goes
-over the new bridge instead. If you switch to the bicycle profile or walking you'll see ride is unchanged as bicycles and walkers go past the bollard.
+over the new bridge instead. If you switch to the bicycle profile or walking you'll see the trip is unchanged as bicycles and walkers go past the bollard.
 
 That is a trade-off, and seeing both is the point of
 building the network before deciding.

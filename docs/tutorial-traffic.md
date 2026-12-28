@@ -35,7 +35,7 @@ You will need the NetworkForge plugin and the Network Analyst plugin with pyvalh
 Then download two files:
 
 - The streets (all roads) of Bristol from Geofabrik: [bristol-latest.osm.pbf](https://download.geofabrik.de/europe/united-kingdom/england/bristol-latest.osm.pbf) (~13 MB).
-- The hospital: [bristol-traffic.gpkg](tutorial-data/bristol-traffic.gpkg) (file in the same folder as this tutorial). Drag it onto the map with an **OpenStreetMap** background from **XYZ Tiles** in the **Browser** panel.
+- The hospital: [bristol-traffic.gpkg](https://github.com/Yibbzz/networkforge-qgis/raw/main/docs/tutorial-data/bristol-traffic.gpkg). Drag it onto the map with an **OpenStreetMap** background from **XYZ Tiles** in the **Browser** panel.
 
 Open **Processing > Toolbox** and type `NetworkForge` in the search box. The tool we'll use is called **Add traffic (time of day)**:
 

@@ -55,19 +55,12 @@ Fountain Square?
 
 ### NetworkForge
 
-1.  In QGIS, open **Plugins > Manage and Install Plugins > Settings**.
-
-2.  Tick **Show also Experimental Plugins**.
-
-3.  Under **Plugin Repositories** click **Add**, name it `NetworkForge`,
-    paste this URL and click **OK**:
-
-    ```
-    https://github.com/Yibbzz/networkforge-qgis/releases/latest/download/plugins.xml
-    ```
-
-4.  On the **All** tab, search for **NetworkForge** and click
+1.  In QGIS, open **Plugins > Manage and Install Plugins**.
+2.  On the **All** tab, search for **NetworkForge** and click
     **Install Plugin**.
+
+The first time you run one of its tools, NetworkForge shows you what it needs to
+download (its engine, about 600 MB). Click **Install** and give it a few minutes. This only happens on the first run.
 
 ### Easy-R5
 
@@ -77,10 +70,10 @@ and r5py packages, from QGIS. R5 is built for public transport as it
 reads timetables in the GTFS format that almost every transit company
 publishes.
 
-1.  In **Plugins > Manage and Install Plugins**, search the **All** tab
-    for **Easy-R5** and install it (it is experimental too so the box
-    you ticked above must stay ticked).
-2.  Open **Processing > Toolbox**, type `R5` in its search box, and
+1.  Easy-R5 is experimental, so in **Plugins > Manage and Install Plugins >
+    Settings** tick **Show also Experimental Plugins**.
+2.  Search the **All** tab for **Easy-R5** and install it.
+3.  Open **Processing > Toolbox**, type `R5` in its search box, and
     double-click **Download R5 engine and Java 21** (under **Setup**).
     Click **Run**. It downloads R5 and a Java of its own, about 240 MB,
     into a folder in your home folder. Again this'll only happen once.
@@ -103,7 +96,7 @@ Keep them as `.zip` files as R5 reads them as they are.
 
 ### The tutorial's layers
 
-[cincinnati-transit.gpkg](tutorial-data/cincinnati-transit.gpkg) holds:
+[cincinnati-transit.gpkg](https://github.com/Yibbzz/networkforge-qgis/raw/main/docs/tutorial-data/cincinnati-transit.gpkg) holds:
 
 | Layer | What it is |
 | --- | --- |
