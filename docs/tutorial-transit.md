@@ -104,10 +104,11 @@ Keep them as `.zip` files as R5 reads them as they are.
 | `fountain_square` | The start of problem 1 |
 | `klotter_avenue` | The start of problem 2: a home on Klotter Avenue |
 | `steps_reopened` | The two closed stairways as changes that reopen them (step 7) |
+| `uptown_tram` | The new tram line for problem 3: each vertex is a stop (step 8) |
 
 Start a new project, add **XYZ Tiles > OpenStreetMap** from the
 **Browser** panel as a background, and drag the GeoPackage onto the map
-and you should now see all four layers.
+and you should now see all five layers.
 
 ## 2. Look at the timetables
 
