@@ -94,7 +94,7 @@ the tool selects it and links to the rule that explains why.
 Every kind of change is built with this plugin and then routed on with
 the Network Analyst plugin's own tools
 ([`tests/test_network_analyst.py`](tests/test_network_analyst.py)), on
-QGIS 3 and 4, on Linux, Windows and macOS, and weekly against the newest
+QGIS 3 and 4, on Linux and Windows, and weekly against the newest
 version of their plugin. Public transport is tested the same way with
 Easy-R5 ([`tests/test_easy_r5.py`](tests/test_easy_r5.py)).
 
